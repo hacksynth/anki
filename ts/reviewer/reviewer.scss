@@ -135,3 +135,17 @@ button {
 .nightMode img.drawing {
     filter: string.unquote("invert(1) hue-rotate(180deg)");
 }
+
+/* Mini window (摸鱼) mode: tighter margins, calmer card */
+:root.mini-mode {
+    body {
+        margin: 10px 12px;
+    }
+    hr {
+        margin: 0.5em 0;
+        background-color: var(--border-subtle);
+    }
+    img {
+        max-height: 60vh;
+    }
+}

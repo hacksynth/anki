@@ -25,3 +25,19 @@ reviewer, editor, deck options, statistics and every Svelte page change together
 
 Same as upstream Anki: `./run` (see `docs/development.md`). For the closest match
 to Notion's look install the **Inter** font; otherwise the system UI font is used.
+
+## Mini window (摸鱼) mode
+
+`View → Mini Window (摸鱼模式)` or **Ctrl+Shift+M** (Cmd+Shift+M on macOS) turns the
+main window into a small study window:
+
+- 380×520, always on top, docked to the bottom-right corner on first use
+  (afterwards your own size/position is remembered per profile)
+- menu bar and top toolbar hidden, cards zoomed to 85%, compact answer bar
+- neutral window title ("Notes")
+- fades to 35% opacity when the pointer leaves the window, back to 100% on hover
+- **Ctrl+Shift+Space** = boss key: minimizes instantly
+- press Ctrl+Shift+M again to return to the normal window
+
+Code: `qt/aqt/minimode.py` (wired up in `AnkiQt.setupMenus`), styles under
+`:root.mini-mode` in `ts/reviewer/reviewer.scss` and `qt/aqt/data/web/css/reviewer-bottom.scss`.
