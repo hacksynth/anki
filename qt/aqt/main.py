@@ -575,6 +575,8 @@ class AnkiQt(QMainWindow):
 
     def _unloadProfile(self) -> None:
         self.cleanup_sound()
+        # leave mini mode first so the normal geometry is what gets saved
+        self.minimode.before_close()
         saveGeom(self, "mainWindow")
         saveState(self, "mainWindow")
         self.pm.save()
@@ -1474,6 +1476,11 @@ title="{}" {}>{}</button>""".format(
             QKeySequence("F11") if is_lin else QKeySequence.StandardKey.FullScreen
         )
         m.actionFullScreen.setShortcutContext(Qt.ShortcutContext.ApplicationShortcut)
+
+        # Mini window (摸鱼) mode
+        from aqt.minimode import MiniMode
+
+        self.minimode = MiniMode(self)
 
     def updateTitleBar(self) -> None:
         self.setWindowTitle("Anki")

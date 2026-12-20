@@ -82,3 +82,24 @@ button {
         border-top-color: color(border-subtle);
     }
 }
+
+/* Mini window (摸鱼) mode: compact answer bar */
+:root.mini-mode {
+    button {
+        min-width: 44px;
+        margin: 6px 3px;
+        padding: 3px 8px;
+        min-height: 26px;
+    }
+    .stat,
+    .stat2 {
+        display: none;
+    }
+    .spacer,
+    .spacer2 {
+        height: 12px;
+    }
+    #outer {
+        border-top-color: var(--border-subtle);
+    }
+}
