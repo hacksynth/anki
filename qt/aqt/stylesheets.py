@@ -74,7 +74,9 @@ class CustomStyles:
     QTextEdit,
     QPlainTextEdit,
     QDateTimeEdit {{
-        padding: 2px;
+        padding: 6px;
+        border-color: {tm.var(colors.BORDER)};
+        selection-background-color: {tm.var(colors.SELECTED_BG)};
     }}
     QSpinBox:focus,
     QDateTimeEdit:focus,
@@ -90,7 +92,8 @@ class CustomStyles:
     QPushButton,
     QComboBox,
     QSpinBox {{
-        padding: 2px 6px;
+        padding: 4px 8px;
+        min-height: 20px;
     }}
     QGroupBox {{
         text-align: center;
@@ -134,23 +137,24 @@ class CustomStyles:
         border-radius: {tm.var(props.BORDER_RADIUS)};
     }}
     QMenuBar::item:selected {{
-        background-color: {tm.var(colors.CANVAS_ELEVATED)};
+        background-color: {tm.var(colors.BUTTON_GRADIENT_START)};
     }}
     QMenu {{
         background-color: {tm.var(colors.CANVAS_OVERLAY)};
         border: 1px solid {tm.var(colors.BORDER_SUBTLE)};
-        padding: 4px;
+        border-radius: {tm.var(props.BORDER_RADIUS)};
+        padding: 6px;
     }}
     QMenu::right-arrow {{
         width: 13px;
     }}
     QMenu::item {{
         background-color: transparent;
-        padding: 3px 14px;
-        margin-bottom: 4px;
+        padding: 5px 14px;
+        margin-bottom: 2px;
     }}
     QMenu::item:selected {{
-        background-color: {tm.var(colors.HIGHLIGHT_BG)};
+        background-color: {tm.var(colors.BUTTON_GRADIENT_START)};
         border-radius: {tm.var(props.BORDER_RADIUS)};
     }}
     QMenu::separator {{
@@ -175,15 +179,12 @@ class CustomStyles:
     QComboBox:!editable,
     QComboBox::drop-down:editable {{
         background: {tm.var(colors.BUTTON_BG)};
-        border-bottom: 1px solid {tm.var(colors.SHADOW)};
-    }}
-    QPushButton:default {{
-        border: 1px solid {tm.var(colors.BORDER_FOCUS)};
+        border: 1px solid {tm.var(colors.BORDER)};
     }}
     QPushButton {{
         margin: 1px;
     }}
-    QPushButton:focus, QPushButton:default:hover {{
+    QPushButton:focus {{
         border: 2px solid {tm.var(colors.BORDER_FOCUS)};
         outline: none;
         margin: 0px;
@@ -195,12 +196,8 @@ class CustomStyles:
     QSpinBox::down-button:hover,
     QDateTimeEdit::up-button:hover,
     QDateTimeEdit::down-button:hover {{
-        background: {
-            button_gradient(
-                tm.var(colors.BUTTON_GRADIENT_START),
-                tm.var(colors.BUTTON_GRADIENT_END),
-            )
-        };
+        background: {tm.var(colors.BUTTON_GRADIENT_START)};
+        border-color: {tm.var(colors.BORDER)};
     }}
     QPushButton:pressed,
     QPushButton:checked,
@@ -208,13 +205,19 @@ class CustomStyles:
     QSpinBox::down-button:pressed,
     QDateTimeEdit::up-button:pressed,
     QDateTimeEdit::down-button:pressed {{
-        background: {
-            button_pressed_gradient(
-                tm.var(colors.BUTTON_GRADIENT_START),
-                tm.var(colors.BUTTON_GRADIENT_END),
-                tm.var(colors.SHADOW),
-            )
-        };
+        background: {tm.var(colors.FG_FAINT)};
+    }}
+    /* Notion primary action: the single blue fill */
+    QPushButton:default {{
+        background: {tm.var(colors.BUTTON_PRIMARY_BG)};
+        color: white;
+        border: 1px solid {tm.var(colors.BUTTON_PRIMARY_BG)};
+    }}
+    QPushButton:default:hover {{
+        background: {tm.var(colors.BUTTON_PRIMARY_GRADIENT_START)};
+    }}
+    QPushButton:default:pressed {{
+        background: {tm.var(colors.BUTTON_PRIMARY_GRADIENT_END)};
     }}
     QPushButton:flat {{
         border: none;

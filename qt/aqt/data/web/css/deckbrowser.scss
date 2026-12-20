@@ -16,7 +16,7 @@ table {
         &:hover {
             @include elevation(2);
         }
-        background: var(--canvas-glass);
+        background: var(--canvas-elevated);
     }
 }
 
@@ -28,16 +28,22 @@ a.deck {
 }
 
 a.deck:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
+/* Notion data-table header: eyebrow typography on a hairline */
 th {
     border-bottom: 1px solid color(border-subtle);
-    padding-bottom: 5px;
+    padding-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.125px;
+    color: color(fg-subtle);
 }
 
 tr.deck td {
-    padding: 1px 12px;
+    padding: 4px 12px;
+    font-size: 15px;
     border-bottom: 1px solid var(--border-subtle);
 
     .fancy & {
@@ -86,7 +92,7 @@ body {
 .current,
 tr:hover:not(.top-level-drag-row) {
     td {
-        background: color(border-subtle);
+        background: color(button-gradient-start);
         &:first-child {
             border-top-left-radius: prop(border-radius-medium);
             border-bottom-left-radius: prop(border-radius-medium);
@@ -104,7 +110,7 @@ tr:hover:not(.top-level-drag-row) {
     .current,
     tr:hover:not(.top-level-drag-row) {
         td {
-            background: color(canvas-inset);
+            background: color(button-gradient-start);
             &:first-child {
                 border-top-left-radius: 0;
                 border-bottom-left-radius: 0;
@@ -165,8 +171,10 @@ tr:hover:not(.top-level-drag-row) {
 }
 
 .callout {
-    background: color(border);
-    padding: 1em;
+    background: color(canvas-elevated);
+    border: 1px solid color(border-subtle);
+    border-radius: prop(border-radius-medium);
+    padding: 24px;
     margin: 1em;
 
     div {

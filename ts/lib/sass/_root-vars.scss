@@ -56,6 +56,12 @@
 /*! rest */
 html {
     font-size: prop(font-size);
+    font-family: prop(font-family);
+    font-feature-settings:
+        "lnum" 1,
+        "locl" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     body {
         overscroll-behavior: none;
         &:not(.isMac),

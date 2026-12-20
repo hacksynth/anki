@@ -82,6 +82,35 @@ $ambient-opacity: 0.12;
     );
 }
 
+/**
+ * Notion elevation (DESIGN.md "Elevation & Depth"):
+ * level 0 = hairline only, level 1 = soft 4-layer micro-shadow,
+ * level 2+ = deeper 5-stop stack used for modals and popovers.
+ * Anki's numeric levels are mapped onto these three tiers.
+ */
+$notion-shadow-soft: (
+    rgba(0, 0, 0, 0.01) 0 0.175px 1.041px,
+    rgba(0, 0, 0, 0.02) 0 0.8px 2.925px,
+    rgba(0, 0, 0, 0.027) 0 2.025px 7.847px,
+    rgba(0, 0, 0, 0.04) 0 4px 18px
+);
+$notion-shadow-elevated: (
+    rgba(0, 0, 0, 0.01) 0 1px 3px,
+    rgba(0, 0, 0, 0.02) 0 3px 7px,
+    rgba(0, 0, 0, 0.02) 0 7px 15px,
+    rgba(0, 0, 0, 0.04) 0 14px 28px,
+    rgba(0, 0, 0, 0.05) 0 23px 52px
+);
+
+@function notion-shadow($level) {
+    @if $level <= 0 {
+        @return none;
+    } @else if $level <= 2 {
+        @return $notion-shadow-soft;
+    }
+    @return $notion-shadow-elevated;
+}
+
 @mixin elevation($level, $opacity-boost: 0, $color: #141414) {
-    box-shadow: box-shadow($level, $opacity-boost, $color);
+    box-shadow: notion-shadow($level);
 }
