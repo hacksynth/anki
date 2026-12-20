@@ -3,10 +3,11 @@
 @use "button-mixins" as button;
 @use "./scrollbar";
 
-$body-color: palette(darkgray, 9);
-$body-color-dark: palette(lightgray, 0);
-$body-bg: palette(lightgray, 2);
-$body-bg-dark: palette(darkgray, 5);
+$body-color: notion(ink-secondary);
+$body-color-dark: notion(dark-ink);
+$body-bg: notion(canvas-soft);
+$body-bg-dark: notion(dark-canvas);
+$font-family-sans-serif: var(--font-family);
 $link-hover-decoration: none;
 
 $utilities: (
@@ -44,7 +45,9 @@ html {
 }
 
 body {
-    font-family: inherit;
+    font-family: var(--font-family);
+    color: var(--fg);
+    line-height: 1.5;
     overflow-x: hidden;
     &:not(.isMac),
     &:not(.isMac) * {
@@ -77,13 +80,34 @@ input[type="checkbox"] {
     cursor: pointer;
 }
 
+a {
+    color: color(fg-link);
+}
+
+::selection {
+    background: color(selected-bg);
+}
+
+/* Notion text-input: white field, 1px hairline, 4px radius, 6px padding */
 textarea,
 input[type="date"],
-input[type="text"] {
-    border-radius: prop(border-radius);
+input[type="text"],
+input[type="number"],
+input[type="search"] {
+    border-radius: 4px;
     outline: none;
+    background: color(canvas-inset);
+    color: color(fg);
     border: 1px solid color(border);
+    padding: 6px;
+    transition:
+        border-color var(--transition) ease-out,
+        box-shadow var(--transition) ease-out;
+    &::placeholder {
+        color: color(fg-subtle);
+    }
     &:focus {
         border-color: color(border-focus);
+        box-shadow: 0 0 0 3px color(shadow-focus);
     }
 }

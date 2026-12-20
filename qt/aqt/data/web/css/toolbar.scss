@@ -42,12 +42,16 @@
 }
 
 .hitem {
-    font-weight: bold;
+    font-weight: 500;
+    font-size: 15px;
     padding: 5px 12px;
     color: color(fg);
     display: inline-block;
+    border-radius: prop(border-radius);
+    transition: background var(--transition) ease-out;
     &:hover {
-        text-decoration: underline;
+        text-decoration: none;
+        background: color(button-gradient-start);
     }
 }
 

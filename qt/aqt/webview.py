@@ -737,6 +737,7 @@ div[contenteditable="true"]:focus {{
         return f"""
 body {{ zoom: {zoom}; background-color: var(--canvas); }}
 html {{ {font} }}
+html {{ font-family: var(--font-family, inherit); }}
 :root.system-font-size, :root.night-mode.system-font-size {{ {system_font_size_css} }}
 {button_style}
 :root {{ --canvas: {colors.CANVAS["light"]} }}
