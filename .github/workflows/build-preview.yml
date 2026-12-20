@@ -1,0 +1,59 @@
+name: Build preview (Notion UI)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RELEASE: 1
+  N2_OUTPUT_PROGRESS: "1"
+  N2_OUTPUT_SUCCESS: "1"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v4
+
+      - name: Setup build environment
+        uses: ./.github/actions/setup-anki
+
+      - name: Build app
+        run: tools\ninja installer:build
+
+      - name: Package installer
+        shell: pwsh
+        run: |
+          $version = Get-Content .version
+          out\pyenv\scripts\python.exe qt\tools\build_installer.py --version $version package
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
+        if: always()
+        with:
+          name: logs-windows
+          path: out/installer/logs/
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
+        with:
+          name: anki-notion-windows-installer
+          path: out/installer/dist/
+
+  linux-wheels:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v4
+
+      - name: Setup build environment
+        uses: ./.github/actions/setup-anki
+
+      - name: Build wheels
+        run: ./ninja wheels
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
+        with:
+          name: anki-notion-linux-wheels
+          path: out/wheels/*.whl
